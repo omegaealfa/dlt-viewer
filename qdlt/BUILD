@@ -1,5 +1,4 @@
-load("@rules_cc//cc:cc_library.bzl", "cc_library")
-load("@rules_qt//:qt.bzl", "qt_cc_library")
+load(":defs.bzl", cc_library = "qdlt_cc_library", qt_cc_library = "qdlt_qt_cc_library")
 
 cc_library(
     name = "qdlt",
@@ -29,7 +28,7 @@ cc_library(
         "BYTE_ORDER=LITTLE_ENDIAN",
         "QT_VIEWER",
     ] + select({
-        "@bazel_tools//src/conditions:windows": ["QDLT_LIBRARY"],
+        "@bazel_tools//src/conditions:windows": [],
         "//conditions:default": ["_TTY_POSIX_"],
     }),
     deps = [

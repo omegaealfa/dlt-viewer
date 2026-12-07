@@ -17,7 +17,7 @@
  * @licence end@
  */
 
-#if (WIN32)
+#if defined(_WIN32)
 #include <windows.h>
 #endif
 
@@ -112,7 +112,7 @@ void QDltOptManager::printUsage(const QString& helpText)
 
 void QDltOptManager::freeWindowsConsole()
 {
-#if (WIN32 || WIN64)
+#if defined(_WIN32)
     HWND consoleWnd = GetConsoleWindow();
     DWORD dwProcessId;
     GetWindowThreadProcessId(consoleWnd, &dwProcessId);

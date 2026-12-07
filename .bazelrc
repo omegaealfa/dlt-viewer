@@ -1,0 +1,11 @@
+# Enforce C++17+ and accurate __cplusplus macro (required by Qt 6 headers)
+build:windows --cxxopt=/std:c++17
+build:windows --cxxopt=/Zc:__cplusplus
+build:windows --cxxopt=/permissive-
+build:windows --host_cxxopt=/std:c++17
+build:windows --host_cxxopt=/Zc:__cplusplus
+build:windows --host_cxxopt=/permissive-
+
+# Prevent Windows path-length failures with Bazel's deep output directories
+startup:windows --output_user_root=C:/bzl
+

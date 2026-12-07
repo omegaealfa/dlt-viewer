@@ -31,7 +31,7 @@
 
 #include <ctime>
 
-#if (WIN32)
+#if defined(_WIN32)
  #define TZSET _tzset()
  #define TIMEZONE _timezone
  #define DAYLIGHT _daylight
